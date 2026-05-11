@@ -1,0 +1,37 @@
+{
+  "name": "azure-blob-json-sink-v8",
+  "config": {
+    "connector.class": "io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector",
+    "tasks.max": "1",
+    "topics": "cc_raw-.public.customer_signups",
+    "flush.size": "5",
+    "rotate.interval.ms": "60000",
+    "azblob.account.name": "kafkablobdemo01",
+    "azblob.account.key": "<*****>",
+    "azblob.container.name": "kafka-sink",
+    "storage.class": "io.confluent.connect.azure.blob.storage.AzureBlobStorage",
+    "format.class": "io.confluent.connect.azure.blob.format.json.JsonFormat",
+    "az.compression.type": "gzip",
+    "partitioner.class": "io.confluent.connect.storage.partitioner.TimeBasedPartitioner",
+    "path.format": "'year'=YYYY/'month'=MM/'day'=dd/'hour'=HH",
+    "partition.duration.ms": "3600000",
+    "timezone": "UTC",
+    "locale": "en-US",
+    "timestamp.extractor": "Record",
+    "schema.compatibility": "NONE",
+    "azblob.block.size": "5242880",
+    "behavior.on.null.values": "IGNORE",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "value.converter.schema.registry.url": "https://psrc-12d08v.eu-north-1.aws.confluent.cloud",
+    "value.converter.basic.auth.credentials.source": "USER_INFO",
+    "value.converter.schema.registry.basic.auth.user.info": "4DROK2DJYQJWDCAR:cfltnSEWhbhqKL06iNyxIDzZLrkQ0Bta6T1t8NMpFjjqsNdmJzIup9xwL14FJoXQ",
+    "confluent.topic.bootstrap.servers": "pkc-56d1g.eastus.azure.confluent.cloud:9092",
+    "confluent.topic.security.protocol": "SASL_SSL",
+    "confluent.topic.sasl.mechanism": "PLAIN",
+    "confluent.topic.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"EVXSJOHNDGKBJKQW\" password=\"cfltUBOP6keB2A/+AU+GhUgudhPj6E6LtWoK7jZma5XgFM2HxYYhkgychnt9Md+w\";",
+    "confluent.topic.replication.factor": "3",
+    "confluent.topic.ssl.endpoint.identification.algorithm": "https"
+  }
+}
+ 
