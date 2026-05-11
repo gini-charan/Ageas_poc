@@ -1,0 +1,36 @@
+{
+  "name": "Postgres-cdc-01",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "192.168.231.149",
+    "database.port": "5050",
+    "database.user": "postgres",
+    "database.password": "postgres@123",
+    "database.dbname": "testdb",
+    "database.server.name": "test_pg_v4",
+    "topic.prefix": "cc_raw-",
+    "table.include.list": "public.customer_signups",
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_raw_slot",
+    "publication.name": "signup_pub_raw",
+    "database.sslmode": "disable",
+
+    "key.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "key.converter.schema.registry.url": "https://psrc-12d08v.eu-north-1.aws.confluent.cloud",
+    "key.converter.basic.auth.credentials.source": "USER_INFO",
+    "key.converter.basic.auth.user.info": "4DROK2DJYQJWDCAR:cfltnSEWhbhqKL06iNyxIDzZLrkQ0Bta6T1t8NMpFjjqsNdmJzIup9xwL14FJoXQ",
+
+    "value.converter": "io.confluent.connect.json.JsonSchemaConverter",
+    "value.converter.schema.registry.url": "https://psrc-12d08v.eu-north-1.aws.confluent.cloud",
+    "value.converter.basic.auth.credentials.source": "USER_INFO",
+    "value.converter.basic.auth.user.info": "4DROK2DJYQJWDCAR:cfltnSEWhbhqKL06iNyxIDzZLrkQ0Bta6T1t8NMpFjjqsNdmJzIup9xwL14FJoXQ",
+    "topic.creation.enable": "true",
+    "topic.creation.default.replication.factor": "3",
+    "topic.creation.default.partitions": "1",
+    "producer.override.bootstrap.servers": "pkc-56d1g.eastus.azure.confluent.cloud:9092",
+    "producer.override.security.protocol": "SASL_SSL",
+    "producer.override.sasl.mechanism": "PLAIN",
+    "producer.override.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username='EVXSJOHNDGKBJKQW' password='cfltUBOP6keB2A/+AU+GhUgudhPj6E6LtWoK7jZma5XgFM2HxYYhkgychnt9Md+w';"
+  }
+}
