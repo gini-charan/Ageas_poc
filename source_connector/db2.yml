@@ -1,0 +1,34 @@
+{
+  "name": "db2-streaming",
+  "config": {
+    "connector.class": "io.debezium.connector.db2.Db2Connector",
+    "tasks.max": "1",
+    "database.hostname": "192.168.231.149",
+    "database.port": "50000",
+    "database.user": "gini",
+    "database.password": "gini@123",
+    "database.dbname": "PROD_DB",
+    "database.cdcschema": "ASNCDC",
+    "topic.prefix": "db2-streaming5",
+    "table.include.list": "SALES.CUSTOMERS,SALES.ORDERS",
+    "snapshot.mode": "initial",
+    "snapshot.locking.mode": "none",
+    "signal.data.collection": "ASNCDC.DEBEZIUM_SIGNAL",
+    "schema.history.internal.kafka.bootstrap.servers": "pkc-56d1g.eastus.azure.confluent.cloud:9092",
+    "schema.history.internal.kafka.topic": "db2-streaming5.schema.history",
+    "schema.history.internal.producer.security.protocol": "SASL_SSL",
+    "schema.history.internal.producer.sasl.mechanism": "PLAIN",
+    "schema.history.internal.producer.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username='EVXSJOHNDGKBJKQW' password='cfltUBOP6keB2A/+AU+GhUgudhPj6E6LtWoK7jZma5XgFM2HxYYhkgychnt9Md+w';",
+    "schema.history.internal.consumer.security.protocol": "SASL_SSL",
+    "schema.history.internal.consumer.sasl.mechanism": "PLAIN",
+    "schema.history.internal.consumer.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username='EVXSJOHNDGKBJKQW' password='cfltUBOP6keB2A/+AU+GhUgudhPj6E6LtWoK7jZma5XgFM2HxYYhkgychnt9Md+w';",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true",
+    "topic.creation.enable": "true",
+    "topic.creation.default.replication.factor": "3",
+    "topic.creation.default.partitions": "1"
+  }
+}
+ 
